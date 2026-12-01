@@ -1,0 +1,371 @@
+:root {
+  --bg: #f7f3ec;
+  --surface: #fffdf8;
+  --ink: #292019;
+  --ink-dim: #8a7d6d;
+  --accent: #c2410c;
+  --accent-soft: #fdeadd;
+  --ok: #292019;
+  --bad: #dc2626;
+  --bad-bg: #fde8e8;
+  --border: #e3dacb;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+
+/* ---------- Header ---------- */
+.header h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.header .accent {
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 6px 0 0;
+  color: var(--ink-dim);
+  font-size: 1rem;
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 28px 0 16px;
+}
+
+.hud-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+.hud-value {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.hud-value.warn {
+  color: var(--bad);
+}
+
+/* ---------- Kotak mengetik ---------- */
+.typebox {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 28px;
+  cursor: text;
+  transition: border-color 0.15s ease;
+}
+
+.typebox.focused {
+  border-color: var(--accent);
+}
+
+.sentence {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1.45rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  word-break: break-word;
+}
+
+.char {
+  color: var(--ink-dim);
+  border-radius: 3px;
+  white-space: pre-wrap;
+}
+
+.char.ok {
+  color: var(--ok);
+}
+
+.char.bad {
+  color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.char.current {
+  color: var(--ink-dim);
+  box-shadow: inset 3px 0 0 var(--accent);
+  animation: caret-blink 1.05s step-end infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  50% {
+    box-shadow: inset 3px 0 0 transparent;
+  }
+}
+
+.hint {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Input penangkap ketikan: tak terlihat, tapi tetap bisa fokus. */
+.capture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  cursor: text;
+}
+
+.capture:disabled {
+  cursor: default;
+}
+
+.rule {
+  margin: 14px 2px 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+
+/* ---------- Tombol ---------- */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.05s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--accent-soft);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #a83708;
+}
+
+/* ---------- Hasil ---------- */
+.results {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  padding: 24px 28px;
+}
+
+.big-wpm {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.big-number {
+  font-family: var(--mono);
+  font-size: 4.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.big-unit {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin: 20px 0 0;
+}
+
+.result-grid div {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.result-grid dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+.result-grid dd {
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.new-record {
+  margin: 16px 0 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- Riwayat ---------- */
+.history {
+  margin-top: 36px;
+}
+
+.history h2 {
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}
+
+.history .empty {
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+}
+
+.history ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.history li.best {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.h-wpm {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 1.05rem;
+  min-width: 86px;
+}
+
+.h-meta {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.h-date {
+  color: var(--ink-dim);
+  font-size: 0.85rem;
+  font-family: var(--mono);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 640px) {
+  .page {
+    padding: 28px 14px 44px;
+  }
+
+  .header h1 {
+    font-size: 1.9rem;
+  }
+
+  .hud {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sentence {
+    font-size: 1.2rem;
+    line-height: 1.7;
+  }
+
+  .typebox {
+    padding: 20px;
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .big-number {
+    font-size: 3.2rem;
+  }
+}
